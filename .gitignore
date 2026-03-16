@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# Models (large binary files)
+models/*.onnx
+models/*.pt
+models/*.tflite
+
+# Detection logs
+logs/*.db
+
+# Data / videos
+data/*.mp4
+data/*.avi
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Docker volumes
+qdrant_data/

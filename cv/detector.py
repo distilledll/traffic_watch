@@ -5,6 +5,9 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
+from cv.tracker import Tracker
+from cv.logger import DetectionLogger
+
 VEHICLE_CLASSES = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
 
 
@@ -89,9 +92,6 @@ class Detector:
 
 
 def run(source: str | int, model_path: str) -> None:
-    from cv.tracker import Tracker
-    from cv.logger import DetectionLogger
-
     det = Detector(model_path)
     trk = Tracker(frame_rate=15)
     logger = DetectionLogger()

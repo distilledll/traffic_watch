@@ -7,6 +7,9 @@ from pydantic import BaseModel
 
 from rag.retriever import Retriever
 
+from langchain_community.chat_models import ChatOpenAI
+from langchain.schema import HumanMessage, SystemMessage
+
 load_dotenv()
 
 app = FastAPI(title="Traffic Watch RAG API", version="1.0.0")
@@ -38,8 +41,6 @@ def _build_prompt(question: str, chunks: list[dict]) -> str:
 
 def _call_llm(prompt: str) -> str:
     """Call LLM: local llama.cpp server or OpenAI API."""
-    from langchain_community.chat_models import ChatOpenAI
-    from langchain.schema import HumanMessage, SystemMessage
 
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
     if openai_key:

@@ -1,0 +1,20 @@
+# Traffic Watch — cron jobs for Raspberry Pi
+# Install with: crontab deploy/crontab.example
+#
+# Adjust paths if your project is not in /home/pi/traffic-watch
+
+# Re-index detection log into Qdrant every 10 minutes
+*/10 * * * * /home/pi/traffic-watch/.venv/bin/python \
+    -m rag.indexer \
+    --db /home/pi/traffic-watch/logs/detections.db \
+    --qdrant http://localhost:6333 \
+    >> /home/pi/traffic-watch/logs/indexer.log 2>&1
+
+# Sync detection DB to remote server every 10 minutes (optional)
+# Requires passwordless SSH key set up for the remote host.
+# */10 * * * * rsync -az /home/pi/traffic-watch/logs/detections.db \
+#     user@your-server:/data/traffic-watch/ \
+#     >> /home/pi/traffic-watch/logs/rsync.log 2>&1
+
+# Rotate indexer log daily (keep last 7 days)
+0 0 * * * find /home/pi/traffic-watch/logs -name "*.log" -mtime +7 -delete

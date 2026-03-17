@@ -1,0 +1,21 @@
+[Unit]
+Description=Traffic Watch — RAG API (FastAPI + Qdrant)
+After=network.target docker.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/traffic-watch
+EnvironmentFile=/home/pi/traffic-watch/.env
+ExecStart=/home/pi/traffic-watch/.venv/bin/uvicorn \
+          rag.api:app \
+          --host 0.0.0.0 \
+          --port 8000
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=traffic-watch-rag
+
+[Install]
+WantedBy=multi-user.target

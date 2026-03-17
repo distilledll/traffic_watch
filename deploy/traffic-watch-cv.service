@@ -1,0 +1,20 @@
+[Unit]
+Description=Traffic Watch — CV detection & tracking module
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/traffic-watch
+ExecStart=/home/pi/traffic-watch/.venv/bin/python \
+          -m cv.detector \
+          --source 0 \
+          --model /home/pi/traffic-watch/models/yolov8n_int8.onnx
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=traffic-watch-cv
+
+[Install]
+WantedBy=multi-user.target
